@@ -1,0 +1,206 @@
+{
+  "project": "CertiQE V2",
+  "manuscript_id": "NOT_ASSIGNED",
+  "track": "A-Track (Algorithm, Empirical Audit & Self-Contained Replication Package)",
+  "date_frozen": "2026-12-07",
+  "repository_url": "https://github.com/phr-devil/67",
+  "route": "Route A (100% Apache-2.0 Open Models: google/metricx-24-hybrid-large-v2p6 + Unbabel/wmt20-comet-qe-da)",
+  "frozen_fusion_params_sha256": "53a42ea20e3a1ed4cbdd19190a1dd657ccd1501bafecdf935d80e163d63c3967",
+  "entry_documents": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "theory": "docs/THEORY.md",
+    "algorithm": "docs/ALGORITHM.md",
+    "reproducibility_and_handoff": "docs/REPRODUCIBILITY.md",
+    "final_blind_test_report": "A-S5_FINAL_TEST_REPORT.md",
+    "frozen_ledgers": [
+      "HANDOFF.md",
+      "CLAIMS.md",
+      "KNOWLEDGE.md",
+      "RUNS.tsv"
+    ]
+  },
+  "core_code": {
+    "core_library": "src/certiqe_core.py",
+    "core_library_version": "v3.1.1",
+    "core_library_sha256": "36f749f65675e218156cfe95333c4c03f011a4c80d2880eaf1e22d2f1c9ea996",
+    "theory_verifiers": [
+      "experiments/A-S2a/check_ts1_theory.py",
+      "experiments/A-S2b/check_ts2_theory.py",
+      "experiments/A-S3/check_tv2_theory.py"
+    ],
+    "blind_test_evaluator": "experiments/A-S5/eval_final_test.py",
+    "figure_generator": "experiments/A-S6/make_figures.py",
+    "latex_table_exporter": "experiments/A-S6/export_latex_tables.py"
+  },
+  "claim_evidence_index": [
+    {
+      "claim_id": "C-004",
+      "theory": "docs/THEORY.md (T-S1, T-S2, T1-T3)",
+      "code": "src/certiqe_core.py",
+      "runs": [
+        "A-S2a",
+        "A-S2b",
+        "A-S2c",
+        "A-S3"
+      ],
+      "artifacts": [
+        "experiments/A-S2c/cp_exact_20cells.csv"
+      ]
+    },
+    {
+      "claim_id": "C-006a",
+      "theory": "docs/THEORY.md#32-theorem-t1",
+      "code": "src/certiqe_core.py::calibrate_direct_selective_risk",
+      "runs": [
+        "A-S5"
+      ],
+      "artifacts": [
+        "experiments/A-S5/final_table1_direct_vs_cp_test.csv",
+        "tables/table1_to_4.tex",
+        "figures/fig1_direct_vs_cp_test.pdf"
+      ]
+    },
+    {
+      "claim_id": "C-006b",
+      "theory": "docs/THEORY.md#33-theorem-t2",
+      "code": "experiments/A-S4/run_fusion_study.py & experiments/A-S5/eval_final_test.py",
+      "runs": [
+        "A-S4",
+        "A-S5"
+      ],
+      "artifacts": [
+        "experiments/A-S4/frozen_fusion_params.json",
+        "experiments/A-S5/final_table2_fusion_t2_test.csv",
+        "tables/table1_to_4.tex",
+        "figures/fig2_t2_separation_test.pdf"
+      ]
+    },
+    {
+      "claim_id": "C-006c",
+      "theory": "docs/THEORY.md#34-theorem-t3",
+      "code": "src/certiqe_core.py::compute_unlabeled_shift_lower_bound & compute_joint_tv_contrast_reserve",
+      "runs": [
+        "A-S5"
+      ],
+      "artifacts": [
+        "experiments/A-S5/final_table3_shift_and_tv_test.csv",
+        "tables/table1_to_4.tex",
+        "figures/fig3_shift_tv_and_reserve_test.pdf"
+      ]
+    },
+    {
+      "claim_id": "C-006d",
+      "theory": "docs/THEORY.md#34-theorem-t3",
+      "code": "src/certiqe_core.py::route_expected_loss_reduction",
+      "runs": [
+        "A-S5"
+      ],
+      "artifacts": [
+        "experiments/A-S5/final_table4_routing_bootstrap_test.csv",
+        "tables/table1_to_4.tex",
+        "figures/fig4_routing_bootstrap_test.pdf"
+      ]
+    }
+  ],
+  "external_dependencies": {
+    "offline_verification": "None (Python 3.12 standard library only; data/cache/ included in repo)",
+    "figure_regeneration": "matplotlib, numpy",
+    "gpu_inference_from_scratch": [
+      "data/raw/ (excluded via .gitignore; re-download via experiments/A-S1/study.py from google/wmt-mqm-human-evaluation Apache-2.0 and MLQE-PE CC0-1.0)",
+      "google/metricx-24-hybrid-large-v2p6 (Hugging Face, Apache-2.0)",
+      "Unbabel/wmt20-comet-qe-da (Hugging Face, Apache-2.0)",
+      "torch==2.6.0+cu124, transformers==4.57.6, unbabel-comet==2.2.7, datasets==3.6.0, pyarrow==19.0.1"
+    ]
+  },
+  "missing_or_open_items": [
+    "Full journal-formatted prose LaTeX proofs from the companion T-Track conversation are not bundled as a standalone .tex appendix (numerical/exact-Fraction verification and proof sketches are in docs/THEORY.md and check_*_theory.py).",
+    "Full journal LaTeX manuscript body drafting (figures/ and tables/table1_to_4.tex are ready for direct inclusion).",
+    "data/raw/ is excluded from Git due to raw corpus size; cached model scores (data/cache/) are included for offline verification.",
+    "Unbabel/wmt22-cometkiwi-da was excluded (HTTP 403 gated checkpoint; logged in experiments/A-S4/cometkiwi22_manifest.json)."
+  ],
+  "one_click_stdlib_verification": [
+    "python src/certiqe_core.py",
+    "python experiments/A-S2a/check_ts1_theory.py",
+    "python experiments/A-S2b/check_ts2_theory.py",
+    "python experiments/A-S3/check_tv2_theory.py",
+    "python experiments/A-S5/verify.py",
+    "python experiments/A-S6/verify.py"
+  ],
+  "stages": {
+    "A-S0": {
+      "status": "FROZEN",
+      "verify_command": "python src/certiqe_core.py",
+      "sha256sums_file": null,
+      "entry_count": 0
+    },
+    "A-S1": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S1/SHA256SUMS",
+      "sha256sums_digest": "a8e917478045bf203f723d316d848552b273a34a5d1b3cfbfe4219d4c19fafa4",
+      "entry_count": 19,
+      "verify_command": "python experiments/A-S1/verify.py"
+    },
+    "A-S2a": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S2a/SHA256SUMS",
+      "sha256sums_digest": "c8789c44f5eff88d7a4b0b258a14abb716e240694d64132bfbb3d815beb178f2",
+      "entry_count": 13,
+      "verify_command": "python experiments/A-S2a/check_ts1_theory.py"
+    },
+    "A-S2b": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S2b/SHA256SUMS",
+      "sha256sums_digest": "3af4f0acac22acbc5fec43d8e1ad53bea030885d66c9843150cb5182863b9769",
+      "entry_count": 9,
+      "verify_command": "python experiments/A-S2b/check_ts2_theory.py"
+    },
+    "A-S2c": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S2c/SHA256SUMS",
+      "sha256sums_digest": "03d0fd9ca6758efa07ce86920416602a99d06822558bd8df6a95b4dc8af2e7ee",
+      "entry_count": 10,
+      "verify_command": "python experiments/A-S2c/verify.py"
+    },
+    "A-S2d": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S2d/SHA256SUMS",
+      "sha256sums_digest": "54de466dcdf7899e71e33d35a06519f27b155b674bb0bc730fe01a28b31f13a0",
+      "entry_count": 10,
+      "verify_command": "python experiments/A-S2d/verify.py"
+    },
+    "A-S3": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S3/SHA256SUMS",
+      "sha256sums_digest": "e93e0cedfc8136acabc7f27d140d83172f47faaac55c30fda2d578cdf3d89174",
+      "entry_count": 9,
+      "verify_command": "python experiments/A-S3/check_tv2_theory.py"
+    },
+    "A-S3_gpu": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S3_gpu/SHA256SUMS",
+      "sha256sums_digest": "5133899b321a2d1a3f355f0f83c359c610422415cdc98717c8d758d1ec0f3d4d",
+      "entry_count": 17,
+      "verify_command": "python experiments/A-S3_gpu/verify.py"
+    },
+    "A-S4": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S4/SHA256SUMS",
+      "sha256sums_digest": "f91c38676c32826b3b789ea3f66f897a51557ff476fa32da069a4269cedb0faf",
+      "entry_count": 14,
+      "verify_command": "python experiments/A-S4/verify.py"
+    },
+    "A-S5": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S5/SHA256SUMS",
+      "sha256sums_digest": "4233ebf816211ce9b45ce366c8b82b7c14af946642007f178422f35ba91080c0",
+      "entry_count": 19,
+      "verify_command": "python experiments/A-S5/verify.py"
+    },
+    "A-S6": {
+      "status": "FROZEN",
+      "sha256sums_file": "experiments/A-S6/SHA256SUMS",
+      "verify_command": "python experiments/A-S6/verify.py"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "models": [
+    {
+      "model_id": "google/metricx-24-hybrid-large-v2p6",
+      "license": "Apache-2.0",
+      "status": "COMPLETED",
+      "inference_sec": 58.3,
+      "n_segs": 29832,
+      "n_docs": 5535
+    },
+    {
+      "model_id": "Unbabel/wmt20-comet-qe-da",
+      "license": "Apache-2.0",
+      "status": "COMPLETED",
+      "inference_sec": 111.7,
+      "n_segs": 29832,
+      "n_docs": 5535
+    }
+  ]
+}

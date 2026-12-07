@@ -1,0 +1,15 @@
+# Local virtual environments & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large raw upstream datasets (re-downloadable via experiments/A-S1/study.py; see docs/REPRODUCIBILITY.md)
+data/raw/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

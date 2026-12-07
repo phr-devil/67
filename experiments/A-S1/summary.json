@@ -1,0 +1,163 @@
+{
+  "split_seed": "CertiQE-A-S1-20261204",
+  "licenses": {
+    "wmt-mqm-human-evaluation": {
+      "status": "ARCHIVED",
+      "declared": "Apache-2.0",
+      "path": "data/licenses/wmt-mqm-human-evaluation.LICENSE.txt",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    "mlqe-pe": {
+      "status": "ARCHIVED",
+      "declared": "CC0-1.0",
+      "path": "data/licenses/mlqe-pe.LICENSE.txt",
+      "sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328"
+    },
+    "wmt-qe-2023-data": {
+      "status": "MISSING_IN_REPO",
+      "declared": "MISSING_IN_REPO",
+      "path": "data/licenses/wmt-qe-2023-data.LICENSE_MISSING_NOTE.txt",
+      "sha256": "cd8d1c04dfaec0fa6884629f6a228872fce1ca889f28ba378b546bf19c420676"
+    },
+    "wmt-qe-2024-data": {
+      "status": "MISSING_IN_REPO",
+      "declared": "MISSING_IN_REPO",
+      "path": "data/licenses/wmt-qe-2024-data.LICENSE_MISSING_NOTE.txt",
+      "sha256": "75194aa1ccbadba450dd25fc41dfd59dbbb86414e86592fa90b5c3a4a70f0a56"
+    }
+  },
+  "track_a_subset_count": 16,
+  "track_b_subset_count": 26,
+  "track_a_pooled_summary": {
+    "en-de": {
+      "campaigns": [
+        "WMT20",
+        "WMT21",
+        "WMT21-TED",
+        "WMT22",
+        "WMT23",
+        "WMT24"
+      ],
+      "unique_pooled_docs": 744,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 149,
+        "CAL": 298,
+        "TEST": 297
+      }
+    },
+    "en-es": {
+      "campaigns": [
+        "WMT24"
+      ],
+      "unique_pooled_docs": 146,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 29,
+        "CAL": 58,
+        "TEST": 59
+      }
+    },
+    "en-ru": {
+      "campaigns": [
+        "WMT22"
+      ],
+      "unique_pooled_docs": 178,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 36,
+        "CAL": 71,
+        "TEST": 71
+      }
+    },
+    "en-zh": {
+      "campaigns": [
+        "WMT22"
+      ],
+      "unique_pooled_docs": 181,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 36,
+        "CAL": 72,
+        "TEST": 73
+      }
+    },
+    "he-en": {
+      "campaigns": [
+        "WMT23"
+      ],
+      "unique_pooled_docs": 92,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 18,
+        "CAL": 37,
+        "TEST": 37
+      }
+    },
+    "ja-zh": {
+      "campaigns": [
+        "WMT24"
+      ],
+      "unique_pooled_docs": 196,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 39,
+        "CAL": 78,
+        "TEST": 79
+      }
+    },
+    "zh-en": {
+      "campaigns": [
+        "WMT20",
+        "WMT21",
+        "WMT21-TED",
+        "WMT22",
+        "WMT23"
+      ],
+      "unique_pooled_docs": 646,
+      "raw_overlaps": [],
+      "counts": {
+        "DEV": 129,
+        "CAL": 258,
+        "TEST": 259
+      }
+    }
+  },
+  "mlqe_upstream_leakage": {
+    "si-en": {
+      "train_dev": 100,
+      "train_test": 100,
+      "dev_test": 100
+    },
+    "ne-en": {
+      "train_dev": 99,
+      "train_test": 99,
+      "dev_test": 99
+    },
+    "et-en": {
+      "train_dev": 100,
+      "train_test": 100,
+      "dev_test": 100
+    },
+    "ro-en": {
+      "train_dev": 100,
+      "train_test": 100,
+      "dev_test": 100
+    },
+    "ru-en": {
+      "train_dev": 340,
+      "train_test": 328,
+      "dev_test": 118
+    },
+    "en-de": {
+      "train_dev": 571,
+      "train_test": 590,
+      "dev_test": 165
+    },
+    "en-zh": {
+      "train_dev": 589,
+      "train_test": 597,
+      "dev_test": 164
+    }
+  }
+}

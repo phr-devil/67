@@ -1,0 +1,1410 @@
+{
+  "WMT23_en-de": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 45,
+    "n_cal": 74,
+    "f2_logistic": {
+      "bias": 0.4168166291628277,
+      "weights": [
+        0.9795934279698169,
+        1.6590706350487872,
+        0.47980873032430466,
+        0.8659702207227994
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.0575
+      }
+    }
+  },
+  "WMT23_zh-en": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 30,
+    "n_cal": 68,
+    "f2_logistic": {
+      "bias": 1.1355413694252712,
+      "weights": [
+        0.24091090914783073,
+        0.1082748260123767,
+        0.10601870594103079,
+        -0.03164108342434576
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.2,
+          0.0,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.077753
+      }
+    }
+  },
+  "WMT23_he-en": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 18,
+    "n_cal": 37,
+    "f2_logistic": {
+      "bias": -0.23616349111494725,
+      "weights": [
+        0.04769709100276367,
+        0.15122612226025003,
+        -0.2388828551235825,
+        -0.07732527368083578
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.064685
+      }
+    }
+  },
+  "WMT24_en-de": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 28,
+    "n_cal": 69,
+    "f2_logistic": {
+      "bias": -0.2060692525250289,
+      "weights": [
+        0.6112476142031965,
+        0.4983662157974835,
+        0.21313805052793933,
+        -0.06759895043773119
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.041503
+      }
+    }
+  },
+  "WMT24_en-es": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 29,
+    "n_cal": 58,
+    "f2_logistic": {
+      "bias": -1.7119384434839806,
+      "weights": [
+        0.41657364860633983,
+        0.7182216437327289,
+        -0.3794864801647428,
+        -0.07398895142875282
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.138437
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.138437
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.138437
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.138437
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.140125
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.140125
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.21625
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.140125
+      }
+    }
+  },
+  "WMT24_ja-zh": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 39,
+    "n_cal": 78,
+    "f2_logistic": {
+      "bias": -0.9408484228410585,
+      "weights": [
+        1.4306054270030368,
+        1.6672621064276805,
+        -0.39138919962491914,
+        -0.44164461469337174
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.178125
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.178125
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.178125
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.178125
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.8,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.191779
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.8,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.191779
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.8,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.191779
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.8,
+          0.0,
+          0.0,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.191779
+      }
+    }
+  },
+  "WMT23_24_ALL_POOLED": {
+    "benchmark_tier": "CONTAMINATION_CONTROLLED",
+    "n_dev": 189,
+    "n_cal": 384,
+    "f2_logistic": {
+      "bias": -0.44499717778704995,
+      "weights": [
+        1.364293447882353,
+        1.546327117397391,
+        -0.2064409683304429,
+        0.43696936146763704
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.043812
+      }
+    }
+  },
+  "TrackA_en-de_pooled": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 149,
+    "n_cal": 298,
+    "f2_logistic": {
+      "bias": -0.9115456588014101,
+      "weights": [
+        2.155925085946272,
+        2.3326923880539954,
+        0.5541562473847393,
+        1.0840713071175685
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.2,
+          0.0,
+          0.6,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.048281
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.2,
+          0.0,
+          0.6,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.048281
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.2,
+          0.0,
+          0.6,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.048281
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.2,
+          0.0,
+          0.6,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.048281
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.047202
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.8,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.047202
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.060301
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.060301
+      }
+    }
+  },
+  "TrackA_zh-en_pooled": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 129,
+    "n_cal": 258,
+    "f2_logistic": {
+      "bias": -0.3257394957670956,
+      "weights": [
+        1.4054616762109147,
+        2.1190350177067647,
+        1.0149209296045512,
+        2.6039139909965954
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.05425
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.05425
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.05425
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.05425
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.057317
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.057317
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.6,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.036238
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.8,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.057317
+      }
+    }
+  },
+  "MLQE-PE_si-en": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 20,
+    "n_cal": 40,
+    "f2_logistic": {
+      "bias": -0.9560041939318403,
+      "weights": [
+        0.4747795084974203,
+        0.8526554122395962,
+        0.010377514807634656,
+        0.3746209082871778
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.4,
+          0.0,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.103449
+      }
+    }
+  },
+  "MLQE-PE_ne-en": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 20,
+    "n_cal": 40,
+    "f2_logistic": {
+      "bias": -0.7787968719434655,
+      "weights": [
+        0.7932481461316769,
+        1.2174655241597951,
+        -0.6373791207214919,
+        0.4295753353140412
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.6,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.553287
+      }
+    }
+  },
+  "MLQE-PE_et-en": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 20,
+    "n_cal": 40,
+    "f2_logistic": {
+      "bias": -1.9525562036370725,
+      "weights": [
+        0.6726670439521981,
+        1.4276164939780327,
+        0.03289516759422995,
+        0.9638865685084081
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.276171
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.276171
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.276171
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.276171
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.276171
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.6,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.276171
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.551399
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.551399
+      }
+    }
+  },
+  "MLQE-PE_ro-en": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 20,
+    "n_cal": 40,
+    "f2_logistic": {
+      "bias": -1.0398186890326346,
+      "weights": [
+        0.9021169613538289,
+        1.0973259549880252,
+        -0.12629733780623772,
+        0.3354879513534707
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.6,
+          0.2,
+          0.2,
+          0.0
+        ],
+        "dev_frozen_threshold": 0.278272
+      }
+    }
+  },
+  "MLQE-PE_ru-en": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 536,
+    "n_cal": 1073,
+    "f2_logistic": {
+      "bias": -2.2987693465279073,
+      "weights": [
+        1.6728184733080158,
+        2.3538714509792507,
+        -0.024178325198740566,
+        0.49742644112913587
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.018011
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.4,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.018011
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.6,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.09384
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.6,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.09384
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.6,
+          0.2,
+          0.0,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.124726
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.6,
+          0.2,
+          0.0,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.124726
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.071597
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.4,
+          0.4,
+          0.2
+        ],
+        "dev_frozen_threshold": 0.071597
+      }
+    }
+  },
+  "MLQE-PE_en-de": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 896,
+    "n_cal": 1792,
+    "f2_logistic": {
+      "bias": -0.8640773635589722,
+      "weights": [
+        1.4128810174013813,
+        1.0360399892796437,
+        0.05125578177903796,
+        0.7025380662355903
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.0,
+          0.2,
+          0.0,
+          0.8
+        ],
+        "dev_frozen_threshold": 0.008006
+      }
+    }
+  },
+  "MLQE-PE_en-zh": {
+    "benchmark_tier": "HISTORICAL",
+    "n_dev": 889,
+    "n_cal": 1778,
+    "f2_logistic": {
+      "bias": -1.2887929042900106,
+      "weights": [
+        2.1366513336621464,
+        2.528574599458336,
+        -0.4037080730191573,
+        0.7675785129727345
+      ]
+    },
+    "f3_by_tau_delta": {
+      "tau=0.05_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.0
+      },
+      "tau=0.05_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.0
+      },
+      "tau=0.10_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.0
+      },
+      "tau=0.10_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.0
+      },
+      "tau=0.15_delta=0.05": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.0
+      },
+      "tau=0.15_delta=0.10": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dev_frozen_threshold": 0.0
+      },
+      "tau=0.20_delta=0.05": {
+        "weights": [
+          0.4,
+          0.2,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.0765
+      },
+      "tau=0.20_delta=0.10": {
+        "weights": [
+          0.4,
+          0.2,
+          0.0,
+          0.4
+        ],
+        "dev_frozen_threshold": 0.0765
+      }
+    }
+  }
+}

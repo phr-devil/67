@@ -1,0 +1,28 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "models": [
+    {
+      "model_id": "google/metricx-24-hybrid-large-v2p6",
+      "license": "Apache-2.0",
+      "status": "COMPLETED",
+      "vram_gb": 2.33,
+      "inference_sec": 98.2,
+      "n_segs": 46610,
+      "n_docs": 8297
+    },
+    {
+      "model_id": "Unbabel/wmt20-comet-qe-da",
+      "license": "Apache-2.0",
+      "status": "COMPLETED",
+      "inference_sec": 171.1,
+      "n_segs": 46610,
+      "n_docs": 8297,
+      "risk_mapping": "sigmoid(-raw_score)"
+    },
+    {
+      "model_id": "Unbabel/wmt22-cometkiwi-da",
+      "license": "CC-BY-NC-SA-4.0",
+      "status": "TOKEN_AVAILABLE_NOT_RUN"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "model_id": "Unbabel/wmt22-cometkiwi-da",
+  "license": "CC-BY-NC-SA-4.0 (Non-Commercial)",
+  "status": "FAILED_FALLBACK:KeyError",
+  "error": "\"Model 'Unbabel/wmt22-cometkiwi-da' not supported by COMET.\""
+}

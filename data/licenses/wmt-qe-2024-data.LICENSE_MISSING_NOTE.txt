@@ -1,0 +1,3 @@
+Repository: wmt-qe-2024-data
+Status: No LICENSE file exists in the upstream repository root.
+Audit Note: README / ACL Findings paper references WMT shared task / CC-BY-4.0 terms, but formal LICENSE file is absent in git tree.
