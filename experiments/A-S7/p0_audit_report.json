@@ -1,0 +1,325 @@
+{
+  "phase": "A-S7",
+  "scope": "P0 Compliance Audit (Strict DEV/CAL + read-only code/metadata audit; ZERO TEST data touched)",
+  "p0_1_cal_independence": {
+    "status": "PASS_WITH_CROSS_LP_DISCLOSURE",
+    "total_subsets_audited": 21,
+    "total_pooled_groups_audited": 13,
+    "all_individual_subsets_cal_100pct_unique": true,
+    "all_same_lp_pooled_cal_100pct_unique": true,
+    "all_dev_cal_disjoint_within_lp": true,
+    "cross_lp_pooled_finding": "Within all 23 individual subsets and single-LP pooled groups, unique(source_doc_id) == row_count (100% single-system independence). In the cross-LP union WMT23_24_ALL_POOLED, 384 CAL rows span 360 unique source_doc_ids because 24 English WMT24 source articles are translated into both de and es.",
+    "subsets": {
+      "MLQE-PE_en-de": {
+        "cal_rows": 1792,
+        "cal_unique_source_doc_id": 1792,
+        "cal_100pct_unique": true,
+        "dev_rows": 896,
+        "dev_unique_source_doc_id": 896,
+        "dev_cal_overlap": 0
+      },
+      "MLQE-PE_en-zh": {
+        "cal_rows": 1778,
+        "cal_unique_source_doc_id": 1778,
+        "cal_100pct_unique": true,
+        "dev_rows": 889,
+        "dev_unique_source_doc_id": 889,
+        "dev_cal_overlap": 0
+      },
+      "MLQE-PE_et-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0
+      },
+      "MLQE-PE_ne-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0
+      },
+      "MLQE-PE_ro-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0
+      },
+      "MLQE-PE_ru-en": {
+        "cal_rows": 1073,
+        "cal_unique_source_doc_id": 1073,
+        "cal_100pct_unique": true,
+        "dev_rows": 536,
+        "dev_unique_source_doc_id": 536,
+        "dev_cal_overlap": 0
+      },
+      "MLQE-PE_si-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0
+      },
+      "WMT20_en-de": {
+        "cal_rows": 52,
+        "cal_unique_source_doc_id": 52,
+        "cal_100pct_unique": true,
+        "dev_rows": 24,
+        "dev_unique_source_doc_id": 24,
+        "dev_cal_overlap": 0
+      },
+      "WMT20_zh-en": {
+        "cal_rows": 66,
+        "cal_unique_source_doc_id": 66,
+        "cal_100pct_unique": true,
+        "dev_rows": 32,
+        "dev_unique_source_doc_id": 32,
+        "dev_cal_overlap": 0
+      },
+      "WMT21-TED_en-de": {
+        "cal_rows": 3,
+        "cal_unique_source_doc_id": 3,
+        "cal_100pct_unique": true,
+        "dev_rows": 0,
+        "dev_unique_source_doc_id": 0,
+        "dev_cal_overlap": 0
+      },
+      "WMT21-TED_zh-en": {
+        "cal_rows": 0,
+        "cal_unique_source_doc_id": 0,
+        "cal_100pct_unique": true,
+        "dev_rows": 1,
+        "dev_unique_source_doc_id": 1,
+        "dev_cal_overlap": 0
+      },
+      "WMT21_en-de": {
+        "cal_rows": 26,
+        "cal_unique_source_doc_id": 26,
+        "cal_100pct_unique": true,
+        "dev_rows": 14,
+        "dev_unique_source_doc_id": 14,
+        "dev_cal_overlap": 0
+      },
+      "WMT21_zh-en": {
+        "cal_rows": 23,
+        "cal_unique_source_doc_id": 23,
+        "cal_100pct_unique": true,
+        "dev_rows": 12,
+        "dev_unique_source_doc_id": 12,
+        "dev_cal_overlap": 0
+      },
+      "WMT22_en-de": {
+        "cal_rows": 74,
+        "cal_unique_source_doc_id": 74,
+        "cal_100pct_unique": true,
+        "dev_rows": 38,
+        "dev_unique_source_doc_id": 38,
+        "dev_cal_overlap": 0
+      },
+      "WMT22_zh-en": {
+        "cal_rows": 101,
+        "cal_unique_source_doc_id": 101,
+        "cal_100pct_unique": true,
+        "dev_rows": 54,
+        "dev_unique_source_doc_id": 54,
+        "dev_cal_overlap": 0
+      },
+      "WMT23_en-de": {
+        "cal_rows": 74,
+        "cal_unique_source_doc_id": 74,
+        "cal_100pct_unique": true,
+        "dev_rows": 45,
+        "dev_unique_source_doc_id": 45,
+        "dev_cal_overlap": 0
+      },
+      "WMT23_he-en": {
+        "cal_rows": 37,
+        "cal_unique_source_doc_id": 37,
+        "cal_100pct_unique": true,
+        "dev_rows": 18,
+        "dev_unique_source_doc_id": 18,
+        "dev_cal_overlap": 0
+      },
+      "WMT23_zh-en": {
+        "cal_rows": 68,
+        "cal_unique_source_doc_id": 68,
+        "cal_100pct_unique": true,
+        "dev_rows": 30,
+        "dev_unique_source_doc_id": 30,
+        "dev_cal_overlap": 0
+      },
+      "WMT24_en-de": {
+        "cal_rows": 69,
+        "cal_unique_source_doc_id": 69,
+        "cal_100pct_unique": true,
+        "dev_rows": 28,
+        "dev_unique_source_doc_id": 28,
+        "dev_cal_overlap": 0
+      },
+      "WMT24_en-es": {
+        "cal_rows": 58,
+        "cal_unique_source_doc_id": 58,
+        "cal_100pct_unique": true,
+        "dev_rows": 29,
+        "dev_unique_source_doc_id": 29,
+        "dev_cal_overlap": 0
+      },
+      "WMT24_ja-zh": {
+        "cal_rows": 78,
+        "cal_unique_source_doc_id": 78,
+        "cal_100pct_unique": true,
+        "dev_rows": 39,
+        "dev_unique_source_doc_id": 39,
+        "dev_cal_overlap": 0
+      }
+    },
+    "pooled_groups": {
+      "MLQE-PE_en-de": {
+        "cal_rows": 1792,
+        "cal_unique_source_doc_id": 1792,
+        "cal_100pct_unique": true,
+        "dev_rows": 896,
+        "dev_unique_source_doc_id": 896,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "MLQE-PE_en-zh": {
+        "cal_rows": 1778,
+        "cal_unique_source_doc_id": 1778,
+        "cal_100pct_unique": true,
+        "dev_rows": 889,
+        "dev_unique_source_doc_id": 889,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "MLQE-PE_et-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "MLQE-PE_ne-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "MLQE-PE_ro-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "MLQE-PE_ru-en": {
+        "cal_rows": 1073,
+        "cal_unique_source_doc_id": 1073,
+        "cal_100pct_unique": true,
+        "dev_rows": 536,
+        "dev_unique_source_doc_id": 536,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "MLQE-PE_si-en": {
+        "cal_rows": 40,
+        "cal_unique_source_doc_id": 40,
+        "cal_100pct_unique": true,
+        "dev_rows": 20,
+        "dev_unique_source_doc_id": 20,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "TrackA_en-de_pooled": {
+        "cal_rows": 298,
+        "cal_unique_source_doc_id": 298,
+        "cal_100pct_unique": true,
+        "dev_rows": 149,
+        "dev_unique_source_doc_id": 149,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "TrackA_zh-en_pooled": {
+        "cal_rows": 258,
+        "cal_unique_source_doc_id": 258,
+        "cal_100pct_unique": true,
+        "dev_rows": 129,
+        "dev_unique_source_doc_id": 129,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "WMT23_24_ALL_POOLED": {
+        "cal_rows": 384,
+        "cal_unique_source_doc_id": 360,
+        "cal_100pct_unique": false,
+        "dev_rows": 189,
+        "dev_unique_source_doc_id": 186,
+        "dev_cal_overlap": 23,
+        "note": "Cross-LP union: 24 English source documents appear in both WMT24_en-de and WMT24_en-es with distinct target-language translations; (lp, source_doc_id) pairs are 100% unique."
+      },
+      "WMT23_he-en": {
+        "cal_rows": 37,
+        "cal_unique_source_doc_id": 37,
+        "cal_100pct_unique": true,
+        "dev_rows": 18,
+        "dev_unique_source_doc_id": 18,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "WMT24_en-es": {
+        "cal_rows": 58,
+        "cal_unique_source_doc_id": 58,
+        "cal_100pct_unique": true,
+        "dev_rows": 29,
+        "dev_unique_source_doc_id": 29,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      },
+      "WMT24_ja-zh": {
+        "cal_rows": 78,
+        "cal_unique_source_doc_id": 78,
+        "cal_100pct_unique": true,
+        "dev_rows": 39,
+        "dev_unique_source_doc_id": 39,
+        "dev_cal_overlap": 0,
+        "note": "Single-LP cross-year pool: 100% unique source_doc_id."
+      }
+    }
+  },
+  "p0_2_indirect_cp_code_audit": {
+    "status": "PASS",
+    "controlled_quantity": "Class-conditional marginal false-pass rate P(CERTIFIED_PASS | Y=0) <= P(s_err > lambda_0 | Y=0) <= alpha_0 = tau (NOT selection-conditioned false-pass risk P(Y=0 | CERTIFIED_PASS))",
+    "score_direction_verified": "s_pass = r_qe (higher = worse / nonconforming to Y=1), s_err = 1 - r_qe (higher = better / nonconforming to Y=0); CERTIFIED_PASS iff s_pass <= lambda_1 and s_err > lambda_0. Direction 100% consistent.",
+    "zero_division_protection": "Returns literal 'N/A' whenever n_cert_pass == 0; returns DEGENERATE_QUANTILE whenever k_y > n_y.",
+    "root_cause_of_empirical_blowup": "Bayes-rule base-rate/acceptance-rate amplification: P(Y=0 | Pass) = pi_0 * P(Pass | Y=0) / P(Pass). On WMT23/24 (pi_0 ~ 0.49, P(Pass) ~ 0.17), controlling P(Pass | Y=0) <= 0.10 still permits P(Y=0 | Pass) ~ 0.30-0.39. Confirmed mathematical mechanism, zero implementation bug.",
+    "code_assertions": {
+      "uses_calibrate_tristate_thresholds_in_A_S3_gpu": true,
+      "uses_calibrate_tristate_thresholds_in_A_S5": true,
+      "enforces_exact_fraction_order_stat": true,
+      "enforces_degenerate_quantile_guard": true,
+      "pass_decision_requires_in_pass_and_not_in_err": true,
+      "zero_division_guarded_to_NA": true
+    }
+  },
+  "p0_3_mlqe_z_mean_leakage_audit": {
+    "status": "PASS",
+    "all_7_lps_prepublished_z_mean_verified": true,
+    "total_dev_cal_rows_audited": 38556,
+    "max_abs_diff_vs_upstream_z_scores": 0.0,
+    "repo_cross_split_standardization_leakage": false,
+    "upstream_benchmark_caveat": "z_mean is copied verbatim from upstream MLQE-PE raw TSV files (pre-published by dataset authors from per-annotator z-scores). This repository never computes cross-split mean/std across TEST. As an upstream corpus property, MLQE-PE annotator z-scores were originally standardized per annotator prior to public release; therefore MLQE-PE is strictly placed in the Historical Reference Tier."
+  }
+}

@@ -1,0 +1,80 @@
+\appendix
+\section{Formal Proofs and Theoretical Feasibility Analysis}
+\label{app:proofs}
+
+Throughout this appendix, let $\mathcal{D}_{\mathrm{cal}} = \{(D_i, z_{D_i})\}_{i=1}^{n}$ denote $n$ independent source documents (each identified by a unique \texttt{source\_doc\_id}) drawn i.i.d.\ from a source distribution $P$, where $z_{D_i} \in \{0, 1\}$ ($1 = \text{Pass}$, $0 = \text{Error}$). Let $\pi_0 = P(z_D = 0)$ and $\pi_1 = 1 - \pi_0$. For any decision policy $\pi$ with acceptance event $A = \{D : \pi(D) \in \{\text{PASS}, \text{ERROR}\}\}$ and joint accepted-error event $E = \{D \in A : \pi(D) \neq z_D\} \subseteq A$, define the population selective risk $R_{\mathrm{sel}}(\pi) = P(E \mid A)$ whenever $P(A) > 0$.
+
+\subsection{Theorem 1: Document-Level Certification Feasibility and Bayesian Mismatch}
+
+\begin{theorem}[Document-Level Finite-Sample Certification Feasibility]
+\label{thm:t1}
+Following the selective risk control framework of \cite{geifman2017selective,angelopoulos2021learn}, let $\pi$ be a fixed decision policy selected independently of $\mathcal{D}_{\mathrm{cal}}$, with empirical accepted count $n_A = \sum_{i=1}^n \mathbb{I}(D_i \in A)$ and error count $k_E = \sum_{i=1}^n \mathbb{I}(D_i \in E)$. For any $\delta \in (0, 1)$, let $U_{\mathrm{CP}}(k_E, n_A, \delta)$ denote the one-sided Clopper--Pearson upper bound solving
+\begin{equation}
+\sum_{j=0}^{k_E} \binom{n_A}{j} u^j (1 - u)^{n_A - j} = \delta
+\end{equation}
+for $k_E < n_A$ (with $U_{\mathrm{CP}}(n_A, n_A, \delta) = 1$, and \texttt{N/A} if $n_A = 0$). Then:
+\begin{enumerate}
+    \item \textbf{Finite-Sample Validity:} Conditional on $n_A > 0$, $\mathbb{P}(R_{\mathrm{sel}}(\pi) \le U_{\mathrm{CP}}(k_E, n_A, \delta) \mid n_A > 0) \ge 1 - \delta$. When evaluating $M \ge 1$ candidate policies simultaneously on $\mathcal{D}_{\mathrm{cal}}$, replacing $\delta$ with $\delta / M$ ensures family-wise error rate control at level $\delta$.
+    \item \textbf{Feasibility Boundary:} Certifying $R_{\mathrm{sel}}(\pi) \le \tau$ at level $\delta/M$ requires at least $n_A \ge n_{\min}(\tau, \delta/M) := \lceil \ln(\delta/M) / \ln(1 - \tau) \rceil$ accepted documents even under zero errors ($k_E = 0$). More generally, for any error count $k_E \ge 0$, the feasible accepted count must satisfy $n_A \ge n_{\min}(k_E; \tau, \delta/M)$, where $n_{\min}(k_E; \tau, \delta/M)$ is the smallest integer $m > k_E$ such that $\sum_{j=0}^{k_E} \binom{m}{j} \tau^j (1-\tau)^{m-j} \le \delta/M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\pi$ is fixed prior to observing $\mathcal{D}_{\mathrm{cal}}$ and source documents are mutually independent, conditional on $n_A > 0$, the error count satisfies $k_E \mid n_A \sim \mathrm{Binomial}(n_A, R_{\mathrm{sel}}(\pi))$. By the exact inversion of the binomial cumulative distribution function, $\mathbb{P}(R_{\mathrm{sel}}(\pi) > U_{\mathrm{CP}}(k_E, n_A, \delta) \mid n_A > 0) \le \delta$. For $M$ simultaneous hypotheses, the union bound yields family-wise validity with $\delta' = \delta/M$. Setting $k_E = 0$, the condition $U_{\mathrm{CP}}(0, n_A, \delta/M) = 1 - (\delta/M)^{1/n_A} \le \tau$ is algebraically equivalent to $(1 - \tau)^{n_A} \le \delta/M$, which yields $n_A \ge \lceil \ln(\delta/M) / \ln(1 - \tau) \rceil$. The general $k_E \ge 0$ feasibility condition follows immediately from the monotonicity of the binomial left tail in $u$.
+\end{proof}
+
+\begin{remark}[Statistical Bottleneck vs.\ Model Ranking Bottleneck]
+Theorem~\ref{thm:t1} decouples two distinct causes of abstention. At $\delta = 0.05, M = 1$, certifying $\tau = 0.05$ requires $n_{\min} = 59$, which exceeds low-resource calibration sizes ($n_{\mathrm{cal}} \in [37, 40]$) regardless of model quality (\emph{statistical sample bottleneck}). Conversely, at $\tau = 0.20$, $n_{\min} = 14 \le n_{\mathrm{cal}}$, so abstention on WMT23/24 ($n_{\mathrm{cal}} \in [37, 78]$, $\mathrm{AUROC} \approx 0.60$) is driven by a \emph{model ranking (head-purity) bottleneck}: the base QE model cannot isolate a clean head of $n_A \ge 14$ zero-error documents (nor $n_A \ge 23$ with $k_E = 1$).
+\end{remark}
+
+\begin{proposition}[Bayesian Objective Mismatch of Indirect Class-Conditional CP]
+\label{prop:bayes_mismatch}
+Let $A_{\mathrm{pass}} = \{D : C(D) = \{1\}\}$ be the certified-pass event of a class-conditional conformal predictor calibrated at error-class miscoverage level $\alpha_0$, which guarantees the false positive rate bound $\mathrm{FPR}_{\mathrm{pass}} := P(A_{\mathrm{pass}} \mid z_D = 0) \le P(0 \notin C(D) \mid z_D = 0) \le \alpha_0$. By Bayes' theorem, whenever $\mathrm{Acc}_{\mathrm{pass}} := P(A_{\mathrm{pass}}) > 0$,
+\begin{equation}
+R_{\mathrm{pass}} := P(z_D = 0 \mid A_{\mathrm{pass}}) = \frac{\pi_0 \cdot \mathrm{FPR}_{\mathrm{pass}}}{\mathrm{Acc}_{\mathrm{pass}}} \le \frac{\pi_0 \alpha_0}{\mathrm{Acc}_{\mathrm{pass}}}.
+\end{equation}
+Consequently, when $\pi_0$ is high and $\mathrm{Acc}_{\mathrm{pass}}$ is low (e.g., $\pi_0 = 0.50, \alpha_0 = 0.10, \mathrm{Acc}_{\mathrm{pass}} = 0.14$), $R_{\mathrm{pass}}$ can reach $35.71\%$ even when the class-conditional FPR guarantee holds exactly.
+\end{proposition}
+
+\subsection{Theorem 2: Separation of Prediction-Optimal and Certification-Optimal Fusion}
+
+Define the \emph{population risk-constrained coverage} of a scoring rule $S_{\boldsymbol{\beta}}(D) = \boldsymbol{\beta}^\top \mathbf{w}(D)$ (accepting $S_{\boldsymbol{\beta}}(D) \le \theta$) at target risk $\tau$ as $\mathrm{Acc}_{\mathrm{pop}}(\boldsymbol{\beta}, \tau) := \sup\{P(S_{\boldsymbol{\beta}}(D) \le \theta) : R_{\mathrm{sel}}(\boldsymbol{\beta}, \theta) \le \tau\}$, and the \emph{finite-sample PAC certified coverage} on $\mathcal{D}_{\mathrm{cal}}$ as $\widehat{\mathrm{Acc}}_{\mathrm{PAC}}(\boldsymbol{\beta}, \tau, \delta) := \max\{n_A(\boldsymbol{\beta}, \theta)/n : U_{\mathrm{CP}}(k_E(\boldsymbol{\beta}, \theta), n_A(\boldsymbol{\beta}, \theta), \delta) \le \tau\}$.
+
+\begin{theorem}[Prediction--Certification Separation]
+\label{thm:t2}
+Maximizing AUROC or minimizing MSE over $\boldsymbol{\beta}$ does not in general maximize either population risk-constrained coverage or finite-sample PAC certified coverage:
+\begin{enumerate}
+    \item \textbf{(a) Population Separation:} There exists a 20-point discrete population ($\pi_1 = \pi_0 = 1/2$) and weight vectors $\boldsymbol{\beta}_{\mathrm{pred}}, \boldsymbol{\beta}_{\mathrm{cert}}$ such that $\mathrm{AUROC}(\boldsymbol{\beta}_{\mathrm{pred}}) = 9/10 > 1/2 = \mathrm{AUROC}(\boldsymbol{\beta}_{\mathrm{cert}})$ and $\mathrm{MSE}(\boldsymbol{\beta}_{\mathrm{pred}}) = 7/40 < 3/8 = \mathrm{MSE}(\boldsymbol{\beta}_{\mathrm{cert}})$, yet at $\tau = 1/20$, $\mathrm{Acc}_{\mathrm{pop}}(\boldsymbol{\beta}_{\mathrm{pred}}, \tau) = 0 < 1/4 = \mathrm{Acc}_{\mathrm{pop}}(\boldsymbol{\beta}_{\mathrm{cert}}, \tau)$.
+    \item \textbf{(b) Finite-Sample PAC Separation:} At $\tau = 1/20, \delta = 1/20, M = 1$, there exists an independent calibration realization of $n = 240$ source documents (120 Pass, 120 Error) where $\mathrm{AUROC}(\boldsymbol{\beta}_{\mathrm{pred}}) = 11/12 > 1/2 = \mathrm{AUROC}(\boldsymbol{\beta}_{\mathrm{cert}})$ and $\mathrm{MSE}(\boldsymbol{\beta}_{\mathrm{pred}}) = 1/6 < 3/8 = \mathrm{MSE}(\boldsymbol{\beta}_{\mathrm{cert}})$, yet $\widehat{\mathrm{Acc}}_{\mathrm{PAC}}(\boldsymbol{\beta}_{\mathrm{pred}}, \tau, \delta) = 0 < 1/4 = \widehat{\mathrm{Acc}}_{\mathrm{PAC}}(\boldsymbol{\beta}_{\mathrm{cert}}, \tau, \delta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a):} Assign $\boldsymbol{\beta}_{\mathrm{pred}}$ scores of $1/2$ to all 10 Pass documents, $1$ to 9 Error documents, and $0$ to 1 Error outlier. Then $\mathrm{AUROC} = (10 \cdot 9)/100 = 9/10$ and $\mathrm{MSE} = (10 \cdot \frac{1}{4} + 1 \cdot 1)/20 = 7/40$. Any $\theta \in [0, 1/2)$ yields $R_{\mathrm{sel}} = 1$; any $\theta \ge 1/2$ yields $R_{\mathrm{sel}} \ge 1/11 > 1/20$. Thus $\mathrm{Acc}_{\mathrm{pop}} = 0$. Assign $\boldsymbol{\beta}_{\mathrm{cert}}$ scores of $0$ to 5 Pass, $1$ to 5 Pass, and $1/2$ to all 10 Error documents. Then $\mathrm{AUROC} = (5 \cdot 10)/100 = 1/2$ and $\mathrm{MSE} = (5 \cdot 1 + 10 \cdot \frac{1}{4})/20 = 3/8$. At $\theta = 0$, $R_{\mathrm{sel}} = 0 \le 1/20$ with $\mathrm{Acc}_{\mathrm{pop}} = 5/20 = 1/4$.
+
+\emph{Part (b):} Consider $n = 240$ independent documents (120 Pass, 120 Error). Under $\boldsymbol{\beta}_{\mathrm{pred}}$, let all 120 Pass documents score $1/2$, 110 Error documents score $1$, and 10 Error outliers score $0$. Then $\mathrm{AUROC} = (120 \cdot 110)/120^2 = 11/12$ and $\mathrm{MSE} = (120 \cdot \frac{1}{4} + 10 \cdot 1)/240 = 1/6$. For every $\theta \ge 0$, the empirical selective risk is at least $10/130 = 1/13 > 1/20$, implying $U_{\mathrm{CP}}(k_E, n_A, 1/20) > 1/20$ and hence $\widehat{\mathrm{Acc}}_{\mathrm{PAC}} = 0$. Under $\boldsymbol{\beta}_{\mathrm{cert}}$, let 60 Pass documents score $0$, 60 Pass score $1$, and all 120 Error documents score $1/2$. Then $\mathrm{AUROC} = 1/2$ and $\mathrm{MSE} = (60 \cdot 1 + 120 \cdot \frac{1}{4})/240 = 3/8$. At $\theta = 0$, $n_A = 60$ and $k_E = 0$. Since $(1 - 1/20)^{60} = (19/20)^{60} \approx 0.04607 \le 1/20 = \delta$, we have $U_{\mathrm{CP}}(0, 60, 1/20) \le 1/20$, achieving $\widehat{\mathrm{Acc}}_{\mathrm{PAC}} = 60/240 = 1/4$.
+\end{proof}
+
+\subsection{Theorem 3: Tight Joint TV Shift Reserve and Cost-Sensitive Offline Review Allocation}
+
+\begin{theorem}[Joint TV Contrast Reserve and Offline Review Allocation]
+\label{thm:t3}
+\begin{enumerate}
+    \item \textbf{(a) Joint TV Contrast Reserve:} Let $E \subseteq A$ be the joint accepted-error event, $a = P(E)$, and $b = P(A)$. Suppose target distribution $Q$ satisfies $\mathrm{TV}(P, Q) \le \rho$ and $Q(A) > 0$. Defining $g_\tau(Z) = \mathbb{I}_E(Z) - \tau \mathbb{I}_A(Z)$, any shift $\rho \le \rho_{\max} := \tau b - a$ guarantees $R_{\mathrm{sel}}^Q = Q(E)/Q(A) \le \tau$, and this population worst-case bound is tight over the TV ball. On $n$ independent calibration documents (for a fixed policy; if selected from $M$ candidates on $\mathcal{D}_{\mathrm{cal}}$, replace $\delta$ by $\delta/M$), the conservative finite-sample lower confidence bound
+    \begin{equation}
+    \hat{\rho}_{\max} := \tau L_{\mathrm{CP}}(n_A, n, \delta/2) - U_{\mathrm{CP}}(k_E, n, \delta/2)
+    \end{equation}
+    satisfies $\mathbb{P}(\hat{\rho}_{\max} \le \rho_{\max}) \ge 1 - \delta$.
+    \item \textbf{(b) Cost-Sensitive Offline Review Allocation:} Under a simulated reviewer model with residual error rate $\eta_{\mathrm{human}} \in [0, 1)$, calibrated automatic error probability $r_{\mathrm{auto}}(D) = P(\pi(D) \neq z_D \mid D)$, and positive review cost $c(D) > 0$, define the expected loss reduction $\Delta(D) = r_{\mathrm{auto}}(D) - \eta_{\mathrm{human}}$. Under equal costs ($c(D) \equiv 1$) and budget $K = \lfloor B m \rfloor$, allocating review in descending order of $\Delta(D)$ and truncating at $\Delta(D) \le 0$ minimizes expected system residual risk. Under heterogeneous costs $c(D)$, greedy allocation by $\Delta(D)/c(D)$ truncated at $\Delta(D) \le 0$ is optimal for the fractional knapsack relaxation (while global integer optimality for indivisible documents requires dynamic programming or integer linear programming).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a):} Because $E \subseteq A$, $g_\tau(Z)$ takes values exclusively in $\{-\tau, 0, 1 - \tau\}$, so $\sup g_\tau - \inf g_\tau = (1 - \tau) - (-\tau) = 1$. By the variational characterization of total variation distance,
+\begin{equation}
+Q(E) - \tau Q(A) = \mathbb{E}_Q[g_\tau] \le \mathbb{E}_P[g_\tau] + (\sup g_\tau - \inf g_\tau)\,\mathrm{TV}(P, Q) \le a - \tau b + \rho.
+\end{equation}
+Thus $\rho \le \tau b - a$ implies $Q(E) - \tau Q(A) \le 0$, and dividing by $Q(A) > 0$ gives $R_{\mathrm{sel}}^Q \le \tau$. Tightness is attained by shifting probability mass $\rho$ directly from $A \setminus E$ (where $g_\tau = -\tau$) to $E$ (where $g_\tau = 1 - \tau$). For the finite-sample bound, applying one-sided Clopper--Pearson intervals to $b$ and $a$ each at level $\delta/2$ and taking a union bound yields $\mathbb{P}(L_{\mathrm{CP}} \le b \text{ and } a \le U_{\mathrm{CP}}) \ge 1 - \delta$, which implies $\hat{\rho}_{\max} \le \tau b - a = \rho_{\max}$. (Because two marginal bounds and a union bound are used, $\hat{\rho}_{\max}$ is strictly conservative relative to the population worst-case bound.)
+
+\emph{Part (b):} Routing document $D$ replaces its expected error $r_{\mathrm{auto}}(D)$ with $\eta_{\mathrm{human}}$, reducing total expected error by $\Delta(D)$. Thus routing is strictly beneficial if and only if $\Delta(D) > 0$. Under equal costs, minimizing $\sum_{D} r_{\mathrm{auto}}(D) - \sum_{D \in \mathcal{H}} \Delta(D)$ subject to $|\mathcal{H}| \le K$ is solved by selecting the top-$K$ positive $\Delta(D)$ values. Under heterogeneous costs, maximizing $\sum_i x_i \Delta(D_i)$ subject to $\sum_i x_i c(D_i) \le C_{\mathrm{budget}}$ and $x_i \in [0, 1]$ is the standard fractional knapsack problem, whose unique greedy optimum sorts positive-value items by $\Delta(D_i)/c(D_i)$ in descending order.
+\end{proof}
